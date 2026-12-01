@@ -15,7 +15,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * /omzmorph &lt;omz|christal|roxy|lily&gt; [jogadores]   - transforma
+ * /omzmorph &lt;omz|crystal|roxy|lily&gt; [jogadores]   - transforma
  * /omzmorph clear [jogadores]                          - volta ao normal
  * /omzmorph get [jogador]                              - mostra o morph atual
  */
@@ -30,7 +30,7 @@ public final class MorphCommand {
                 .requires(src -> src.hasPermission(2));
 
         for (String id : MorphManager.IDS) {
-            root.then(Commands.literal(id)
+            root.then(Commands.literal(MorphManager.commandName(id))
                     .executes(ctx -> set(ctx.getSource(), List.of(ctx.getSource().getPlayerOrException()), id))
                     .then(Commands.argument("targets", EntityArgument.players())
                             .executes(ctx -> set(ctx.getSource(), EntityArgument.getPlayers(ctx, "targets"), id))));

@@ -43,8 +43,14 @@ public final class MorphManager {
         return id != null && IDS.contains(id) ? id : null;
     }
 
+    /** Nome usado no comando; o id interno "christal" continua para nao quebrar mundos salvos. */
+    public static String commandName(String id) {
+        return "christal".equals(id) ? "crystal" : id;
+    }
+
     public static String displayName(String id) {
-        return id.substring(0, 1).toUpperCase() + id.substring(1);
+        String name = commandName(id);
+        return name.substring(0, 1).toUpperCase() + name.substring(1);
     }
 
     // ------------------------------------------------------------------

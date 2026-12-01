@@ -45,8 +45,8 @@ vida em tempo real. Cores: Omz azul, Christal roxa, Roxy vermelha, Lily rosa. `/
 ## Morph (transformar jogador em lutador)
 Comando (precisa de permissão 2 / op):
 ```
-/omzmorph <omz|christal|roxy|lily>              transforma você
-/omzmorph <omz|christal|roxy|lily> <jogadores>  transforma os jogadores (ex.: @a, @p, Nome)
+/omzmorph <omz|crystal|roxy|lily>              transforma você
+/omzmorph <omz|crystal|roxy|lily> <jogadores>  transforma os jogadores (ex.: @a, @p, Nome)
 /omzmorph clear [jogadores]                     volta ao normal
 /omzmorph get [jogador]                         mostra o morph atual
 ```
