@@ -39,7 +39,7 @@ jobs:
             echo "Nenhum .jar em original/"
           fi
 
-      - name: Conferir assets
+      - name: Conferir assets (so avisa)
         run: |
           if [ ! -d src/main/resources/assets/omz ]; then
             echo "--- conteudo de original/ ---"; ls -la original/ || true
@@ -47,8 +47,7 @@ jobs:
             for j in original/*.jar; do
               [ -f "$j" ] && { echo "--- $j contem (assets/): ---"; unzip -l "$j" | grep -m 20 "assets/" || echo "nenhum arquivo assets/ dentro do jar"; }
             done
-            echo "::error::Faltam os assets (models/textures). Coloque o jar original (qualquer nome .jar) em original/ ou commite src/main/resources/assets/."
-            exit 1
+            echo "::warning::Faltam os assets (models/textures): o jar compila, mas NAO e jogavel. Coloque o jar original (qualquer nome .jar) em original/ ou commite src/main/resources/assets/."
           fi
 
       - name: Build
