@@ -77,8 +77,8 @@ gradle wrapper --gradle-version 8.1.1
 > jeito (nomes SRG `m_xxxx_`), será preciso converter os nomes.
 
 ## Ajustes finos (tudo em `OmzRig.java`)
-* `ITEM_SCALE` — tamanho dos itens na mão (padrão 0.9).
-* `GRIP_OFFSET` — onde a mão segura o item ao longo do antebraço.
+* `ITEM_SCALE` — tamanho dos itens na mão (padrão 0.625 = tamanho do vanilla).
+* `PALM_FACTOR` / `GRIP_LIFT` — onde o cabo do item fica na palma.
 * Altura do peitoral: `shoulderY + 0.03f` e `Hips - 0.03f` em `build()`.
 * Se uma peça ficar larga/estreita demais: percentis 2%–98% em `Builder.make` (cabelo e franjas da malha
   podem inflar as medidas; aumente o corte, ex. 5%–95%).

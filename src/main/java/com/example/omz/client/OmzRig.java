@@ -1,6 +1,7 @@
 package com.example.omz.client;
 
 import com.example.omz.anim.OmzModel;
+import com.example.omz.entity.OmzFighterEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -29,10 +30,14 @@ import java.util.List;
  */
 public final class OmzRig {
 
-    /** Escala dos itens na mao, em unidades do modelo por bloco. O renderer ja multiplica por 1.5. */
-    public static final float ITEM_SCALE = 0.9f;
-    /** Quanto o ponto de empunhadura avanca alem do osso da mao (unidades do modelo). */
-    private static final float GRIP_OFFSET = 0.04f;
+    /** Escala dos itens na mao. O renderer multiplica por 1.5: 0.625 * 1.5 = 0.9375, o tamanho do vanilla. */
+    public static final float ITEM_SCALE = 0.625f;
+    /** Onde fica a palma: 0 = pulso (osso da mao), 1 = centro dos vertices da mao. */
+    private static final float PALM_FACTOR = 0.75f;
+    /** Compensa o deslocamento do item vanilla, para o cabo cair na palma (unidades do modelo). */
+    private static final float GRIP_LIFT = 0.06f;
+    /** ModelPart ja divide as coordenadas por 16; a escala das pecas precisa compensar. */
+    private static final float PIXELS_PER_BLOCK = 16.0f;
 
     /** Uma peca rigida de armadura presa a um osso. */
     public static final class Seg {
@@ -141,9 +146,11 @@ public final class OmzRig {
             float hU = 12f * lenU / (lenU + lenL);
             float hL = 12f - hU;
             Seg armU = b.make(m.findBone(s + "Arm"), b.bones(s + "Arm"), a, sub(f, a), lenU,
-                    -0.03f, lenU + 0.02f, 4, hU, 4, 40, 16, left, false);
+                    -0.03f, lenU + 0.02f, 4, hU, 4, 40, 16, left, false,
+                    b.idleSide(m.findBone(s + "Arm"), sub(f, a)));
             Seg armL = b.make(m.findBone(s + "ForeArm"), b.bones(s + "ForeArm"), f, sub(h, f), lenL,
-                    -0.02f, lenL + 0.02f, 4, hL, 4, 40, 16 + hU, left, false);
+                    -0.02f, lenL + 0.02f, 4, hL, 4, 40, 16 + hU, left, false,
+                    b.idleSide(m.findBone(s + "ForeArm"), sub(h, f)));
             rig.chest.add(armU);
             rig.chest.add(armL);
 
@@ -172,13 +179,17 @@ public final class OmzRig {
             rig.feet.add(lowLeg);
             rig.feet.add(foot);
 
-            // ---- referencial da mao
-            float[] dir = normalize(sub(h, f));
-            float[] ox = {h[0] + dir[0] * GRIP_OFFSET, h[1] + dir[1] * GRIP_OFFSET, h[2] + dir[2] * GRIP_OFFSET};
-            float[] hx = new float[3];
-            float[] hz = new float[3];
-            basis(dir, hx, hz);
-            Hand hand = new Hand(m.findBone(s + "Hand"), ox, hx, dir, hz);
+            // ---- referencial da mao: na pose parada, igual ao braco vanilla abaixado
+            int handBone = m.findBone(s + "Hand");
+            float[] palm = b.centroid(handBone, h);
+            float[] down = b.toBind(handBone, new float[]{0, -1, 0});
+            float[] hx = b.toBind(handBone, new float[]{1, 0, 0});
+            float[] hz = cross(hx, new float[]{-down[0], -down[1], -down[2]});
+            float[] ox = new float[3];
+            for (int i = 0; i < 3; i++) {
+                ox[i] = h[i] + (palm[i] - h[i]) * PALM_FACTOR + down[i] * GRIP_LIFT;
+            }
+            Hand hand = new Hand(handBone, ox, hx, down, hz);
             if (left) {
                 rig.leftHand = hand;
             } else {
@@ -192,11 +203,61 @@ public final class OmzRig {
         final OmzModel m;
         final float[] bp;
         final int[] dom;
+        /** Matrizes de skin do primeiro quadro da animacao parada. */
+        final float[] idle;
 
         Builder(OmzModel m) {
             this.m = m;
             this.bp = m.bindPositions();
             this.dom = m.dominantBones();
+            this.idle = new float[m.boneCount * 12];
+            float[] pose = new float[m.poseSize()];
+            m.samplePose(m.anim(OmzFighterEntity.ANIM_IDLE), 0.0f, true, pose);
+            m.skin(pose, this.idle, new float[m.vertexCount * 3], new float[m.vertexCount * 3]);
+        }
+
+        /** Direcao que, na pose parada, aponta para {@code v}, expressa no espaco bind do osso. */
+        float[] toBind(int bone, float[] v) {
+            int o = bone * 12;
+            float[] out = new float[3];
+            for (int c = 0; c < 3; c++) {
+                out[c] = this.idle[o + c] * v[0] + this.idle[o + 4 + c] * v[1] + this.idle[o + 8 + c] * v[2];
+            }
+            return normalize(out);
+        }
+
+        /**
+         * Eixo lateral de uma peca do braco. A bind pose tem os bracos abertos, entao o eixo e escolhido
+         * para ficar de lado (+X) quando o braco esta na pose parada, sem a armadura sair torcida.
+         */
+        float[] idleSide(int bone, float[] down) {
+            float[] d = normalize(down);
+            int o = bone * 12;
+            float[] animated = new float[3];
+            for (int r = 0; r < 3; r++) {
+                animated[r] = this.idle[o + r * 4] * d[0] + this.idle[o + r * 4 + 1] * d[1]
+                        + this.idle[o + r * 4 + 2] * d[2];
+            }
+            float[] side = {1.0f - animated[0] * animated[0], -animated[0] * animated[1],
+                    -animated[0] * animated[2]};
+            float[] x = toBind(bone, side);
+            float dot = x[0] * d[0] + x[1] * d[1] + x[2] * d[2];
+            return normalize(new float[]{x[0] - d[0] * dot, x[1] - d[1] * dot, x[2] - d[2] * dot});
+        }
+
+        /** Centro dos vertices dominados pelo osso. */
+        float[] centroid(int bone, float[] fallback) {
+            float[] sum = new float[3];
+            int n = 0;
+            for (int v = 0; v < this.m.vertexCount; v++) {
+                if (this.dom[v] == bone) {
+                    for (int i = 0; i < 3; i++) {
+                        sum[i] += this.m.pos[v * 3 + i];
+                    }
+                    n++;
+                }
+            }
+            return n == 0 ? fallback : new float[]{sum[0] / n, sum[1] / n, sum[2] / n};
         }
 
         float[] pos(String bone) {
@@ -261,10 +322,16 @@ public final class OmzRig {
          */
         Seg make(int attach, int[] measure, float[] j, float[] down, float len, float hMin, float hMax,
                  float wPx, float hPx, float dPx, int tu, float tv, boolean mirror, boolean cubeUp) {
-            float[] d = normalize(down);
             float[] x = new float[3];
-            float[] z = new float[3];
-            basis(d, x, z);
+            basis(normalize(down), x, new float[3]);
+            return make(attach, measure, j, down, len, hMin, hMax, wPx, hPx, dPx, tu, tv, mirror, cubeUp, x);
+        }
+
+        /** Igual ao anterior, com o eixo lateral escolhido (perpendicular a {@code down}). */
+        Seg make(int attach, int[] measure, float[] j, float[] down, float len, float hMin, float hMax,
+                 float wPx, float hPx, float dPx, int tu, float tv, boolean mirror, boolean cubeUp, float[] x) {
+            float[] d = normalize(down);
+            float[] z = cross(x, new float[]{-d[0], -d[1], -d[2]});
 
             float[] us = new float[this.m.vertexCount];
             float[] ws = new float[this.m.vertexCount];
@@ -302,9 +369,9 @@ public final class OmzRig {
             float wc = (wHi + wLo) * 0.5f;
             float[] o = {j[0] + uc * x[0] + wc * z[0], j[1] + uc * x[1] + wc * z[1], j[2] + uc * x[2] + wc * z[2]};
 
-            float sx = width / wPx;
-            float sz = depth / dPx;
-            float sy = len / hPx;
+            float sx = width / wPx * PIXELS_PER_BLOCK;
+            float sz = depth / dPx * PIXELS_PER_BLOCK;
+            float sy = len / hPx * PIXELS_PER_BLOCK;
             ModelPart outer = cube(tu, tv, wPx, hPx, dPx, mirror, cubeUp, 1.0f);
             ModelPart inner = cube(tu, tv, wPx, hPx, dPx, mirror, cubeUp, 0.5f);
             return new Seg(attach, o, x, d, z, sx, sy, sz, outer, inner);
@@ -396,6 +463,10 @@ public final class OmzRig {
 
     private static float[] sub(float[] a, float[] b) {
         return new float[]{a[0] - b[0], a[1] - b[1], a[2] - b[2]};
+    }
+
+    private static float[] cross(float[] a, float[] b) {
+        return new float[]{a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]};
     }
 
     private static float dist(float[] a, float[] b) {
