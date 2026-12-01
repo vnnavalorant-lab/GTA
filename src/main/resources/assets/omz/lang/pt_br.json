@@ -6,5 +6,9 @@
   "item.omz.omz_spawn_egg": "Ovo de Spawn: Omz",
   "item.omz.christal_spawn_egg": "Ovo de Spawn: Crystal",
   "item.omz.roxy_spawn_egg": "Ovo de Spawn: Roxy",
-  "item.omz.lily_spawn_egg": "Ovo de Spawn: Lily"
+  "item.omz.lily_spawn_egg": "Ovo de Spawn: Lily",
+  "block.omz.omz_portal": "Portal do Omz",
+  "block.omz.crystal_portal": "Portal da Crystal",
+  "block.omz.roxy_portal": "Portal da Roxy",
+  "block.omz.lily_portal": "Portal da Lily"
 }

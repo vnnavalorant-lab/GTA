@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "BCB",
+    "ABA"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:pink_dye"
+    },
+    "B": {
+      "item": "minecraft:pink_tulip"
+    },
+    "C": {
+      "item": "minecraft:cake"
+    }
+  },
+  "result": {
+    "item": "omz:lily_portal"
+  }
+}

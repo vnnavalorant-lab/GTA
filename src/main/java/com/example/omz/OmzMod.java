@@ -1,5 +1,6 @@
 package com.example.omz;
 
+import com.example.omz.registry.ModBlocks;
 import com.example.omz.registry.ModEntities;
 import com.example.omz.morph.ModNetwork;
 import com.example.omz.registry.ModItems;
@@ -18,6 +19,7 @@ public class OmzMod {
     public OmzMod() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModEntities.ENTITIES.register(modEventBus);
+        ModBlocks.BLOCKS.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
     }
