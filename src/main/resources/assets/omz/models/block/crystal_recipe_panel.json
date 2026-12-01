@@ -1,0 +1,323 @@
+{
+  "render_type": "minecraft:cutout",
+  "ambientocclusion": false,
+  "textures": {
+    "panel": "omz:block/crystal_recipe_panel",
+    "particle": "omz:block/crystal_recipe_panel",
+    "a": "minecraft:block/glow_lichen",
+    "b": "minecraft:item/water_bucket",
+    "c": "minecraft:item/heart_of_the_sea",
+    "result": "omz:item/crystal_portal"
+  },
+  "elements": [
+    {
+      "from": [
+        -16,
+        0,
+        15
+      ],
+      "to": [
+        32,
+        32,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "down": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        21.5,
+        19.5,
+        14.9
+      ],
+      "to": [
+        27.5,
+        25.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        19.5,
+        14.9
+      ],
+      "to": [
+        20.5,
+        25.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        19.5,
+        14.9
+      ],
+      "to": [
+        13.5,
+        25.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        21.5,
+        12.5,
+        14.9
+      ],
+      "to": [
+        27.5,
+        18.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        12.5,
+        14.9
+      ],
+      "to": [
+        20.5,
+        18.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        12.5,
+        14.9
+      ],
+      "to": [
+        13.5,
+        18.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        21.5,
+        5.5,
+        14.9
+      ],
+      "to": [
+        27.5,
+        11.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        14.5,
+        5.5,
+        14.9
+      ],
+      "to": [
+        20.5,
+        11.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.5,
+        5.5,
+        14.9
+      ],
+      "to": [
+        13.5,
+        11.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#a",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -9.5,
+        12.5,
+        14.9
+      ],
+      "to": [
+        -3.5,
+        18.5,
+        15
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#result",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

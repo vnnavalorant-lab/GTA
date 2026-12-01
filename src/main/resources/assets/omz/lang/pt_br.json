@@ -10,5 +10,9 @@
   "block.omz.omz_portal": "Portal do Omz",
   "block.omz.crystal_portal": "Portal da Crystal",
   "block.omz.roxy_portal": "Portal da Roxy",
-  "block.omz.lily_portal": "Portal da Lily"
+  "block.omz.lily_portal": "Portal da Lily",
+  "block.omz.omz_recipe_panel": "Painel de Craft: Omz",
+  "block.omz.crystal_recipe_panel": "Painel de Craft: Crystal",
+  "block.omz.roxy_recipe_panel": "Painel de Craft: Roxy",
+  "block.omz.lily_recipe_panel": "Painel de Craft: Lily"
 }

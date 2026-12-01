@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "omz:block/roxy_recipe_panel"
+    },
+    "facing=east": {
+      "model": "omz:block/roxy_recipe_panel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "omz:block/roxy_recipe_panel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "omz:block/roxy_recipe_panel",
+      "y": 270
+    }
+  }
+}

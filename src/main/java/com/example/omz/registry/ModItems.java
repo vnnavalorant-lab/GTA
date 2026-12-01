@@ -29,6 +29,11 @@ public class ModItems {
     public static final RegistryObject<Item> ROXY_PORTAL = portal("roxy_portal", ModBlocks.ROXY_PORTAL);
     public static final RegistryObject<Item> LILY_PORTAL = portal("lily_portal", ModBlocks.LILY_PORTAL);
 
+    public static final RegistryObject<Item> OMZ_RECIPE_PANEL = portal("omz_recipe_panel", ModBlocks.OMZ_RECIPE_PANEL);
+    public static final RegistryObject<Item> CRYSTAL_RECIPE_PANEL = portal("crystal_recipe_panel", ModBlocks.CRYSTAL_RECIPE_PANEL);
+    public static final RegistryObject<Item> ROXY_RECIPE_PANEL = portal("roxy_recipe_panel", ModBlocks.ROXY_RECIPE_PANEL);
+    public static final RegistryObject<Item> LILY_RECIPE_PANEL = portal("lily_recipe_panel", ModBlocks.LILY_RECIPE_PANEL);
+
     private static RegistryObject<Item> portal(String name, RegistryObject<Block> block) {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
@@ -48,6 +53,10 @@ public class ModItems {
                 event.accept(CRYSTAL_PORTAL);
                 event.accept(ROXY_PORTAL);
                 event.accept(LILY_PORTAL);
+                event.accept(OMZ_RECIPE_PANEL);
+                event.accept(CRYSTAL_RECIPE_PANEL);
+                event.accept(ROXY_RECIPE_PANEL);
+                event.accept(LILY_RECIPE_PANEL);
             }
         }
     }

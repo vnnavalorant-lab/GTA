@@ -10,5 +10,9 @@
   "block.omz.omz_portal": "Omz Portal",
   "block.omz.crystal_portal": "Crystal Portal",
   "block.omz.roxy_portal": "Roxy Portal",
-  "block.omz.lily_portal": "Lily Portal"
+  "block.omz.lily_portal": "Lily Portal",
+  "block.omz.omz_recipe_panel": "Omz Portal Recipe Panel",
+  "block.omz.crystal_recipe_panel": "Crystal Portal Recipe Panel",
+  "block.omz.roxy_recipe_panel": "Roxy Portal Recipe Panel",
+  "block.omz.lily_recipe_panel": "Lily Portal Recipe Panel"
 }
