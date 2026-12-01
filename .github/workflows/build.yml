@@ -1,0 +1,63 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # necessario so para publicar o jar em Releases (tags v*)
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Gradle 8.1.1
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.1.1
+
+      # Modelos, texturas e lang vem do jar original. Se o jar estiver no repo, extrai.
+      - name: Copiar assets do jar original (se existir)
+        run: |
+          JAR=$(ls original/*.jar 2>/dev/null | head -n 1 || true)
+          if [ -n "$JAR" ]; then
+            echo "Usando $JAR"
+            chmod +x setup-assets.sh
+            ./setup-assets.sh "$JAR"
+          else
+            echo "Nenhum .jar em original/"
+          fi
+
+      - name: Conferir assets
+        run: |
+          if [ ! -d src/main/resources/assets/omz ]; then
+            echo "::error::Faltam os assets (models/textures). Coloque o jar original (qualquer nome .jar) em original/ ou commite src/main/resources/assets/."
+            exit 1
+          fi
+
+      - name: Build
+        run: gradle build --no-daemon
+
+      - name: Guardar o jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: omz-mod
+          path: build/libs/omz-*.jar
+          if-no-files-found: error
+
+      - name: Publicar em Releases (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/libs/omz-*.jar
